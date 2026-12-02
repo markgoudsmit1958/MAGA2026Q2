@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US presidents' midterm pain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Table graphic: approval one year out vs eve of midterm, and seat change for the president's party. Same type family and party colours as the midterm chart. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#eef1f0);--ink2:light-dark(#4a5055,#b4bcbd);--mute:light-dark(#7a8084,#848d8f);--rule:light-dark(#dfe2e3,#263235);--grid:light-dark(#eef0f1,#18242a);--teal:light-dark(#0b5d63,#5fb7bd);--field:light-dark(#e9f3f3,#11272a);--panel:light-dark(#f6f8f8,#121d20);
+--D:light-dark(#2563c9,#5b93ec);--R:light-dark(#cf3a33,#ef6a5f);--Dl:light-dark(#c9d9f3,#20324f);--Rl:light-dark(#f2cdca,#4d2422)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,3vw,36px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto;border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:10px;padding:clamp(16px,3vw,28px);background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0/.04),0 6px 24px rgb(0 0 0/.05)}
+h1{font:600 clamp(24px,3vw,34px)/1.15 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:36ch}
+.lede{color:var(--ink2);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:500 14px Inter,sans-serif;color:var(--ink2);background:transparent;border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,select:focus-visible,.key:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+label.sel{font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:40px;padding:0 10px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px}
+.key{display:inline-flex;align-items:center;gap:7px;font:500 14px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:6px 2px;min-height:36px;cursor:pointer}
+.key i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.key[aria-pressed=false]{color:var(--mute)}
+.key[aria-pressed=false] i{opacity:.25}
+.fig{position:relative;height:clamp(420px,56vw,540px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0/.08);min-width:170px;display:none;z-index:2}
+.tip b{display:block;font-size:13px;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip span{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.tip i{width:12px;height:2px;display:inline-block}
+.tip strong{font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+aside{border-top:2px solid var(--ink)}
+aside h2{font:600 15px Inter,sans-serif;margin:10px 0 2px}
+aside p.sub{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fx{width:100%;border-collapse:collapse}
+.fx th{font:500 13px Inter,sans-serif;color:var(--mute);text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--rule)}
+.fx th:first-child{text-align:left;padding-left:0}
+.fx td{padding:10px 0 10px 8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx td:first-child{text-align:left;padding-left:0;white-space:normal}
+.fx td:first-child i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.fx .big{font:600 21px "Inter Tight",Inter,system-ui,sans-serif}
+.up{color:var(--ink)}.dn{color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);margin-top:16px}
+.lower{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.cols h3{font:600 16px Inter,sans-serif;margin:0 0 6px}
+.cols p,.cols li{font-size:15px;color:var(--ink2)}
+.cols ul{padding-left:18px;margin:0}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+.tv{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tv th,.tv td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.tv th:first-child,.tv td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tv{font-size:13px}.fx .big{font-size:19px}}
+.pill{display:inline-block;font:600 12px Inter,sans-serif;padding:1px 7px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:1px}
+.pill.D{background:var(--D)}.pill.R{background:var(--R)}
+.fx td.neg{color:var(--ink)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:0 0 16px}
+.tabs button{font:600 14px Inter,sans-serif;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#p-notes h3{margin-top:4px}
+#p-notes .cols{grid-template-columns:minmax(0,1fr);gap:8px}
+
+table.pain{width:100%;border-collapse:separate;border-spacing:0 6px;font-variant-numeric:tabular-nums}
+.pain th{font:500 12.5px/1.25 Inter,sans-serif;color:var(--ink2);text-align:center;padding:0 6px 4px;vertical-align:bottom}
+.pain th.l{text-align:left}
+.pain td{background:light-dark(#f2f3f5,#162226);padding:0 10px;height:40px;text-align:center;font-size:15px}
+.pain td.name{background:none;text-align:left;font-weight:600;padding-left:0;white-space:nowrap}
+.pain td.name small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.pain td.ap{padding:0 6px;width:46%}
+.pain td.gap{background:none;width:10px;padding:0}
+.pain td.seat{width:16%;font-weight:600}
+.pain tr.cur td:not(.name):not(.gap){box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pain svg{display:block;width:100%;height:40px;overflow:visible}
+.notes{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.5}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:0 0 10px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.narrow{display:none}
+@media(max-width:560px){.wide{display:none}.narrow{display:block}.pain th .apl{display:none!important}.pain th .aps{display:inline}.pain td{font-size:13px;padding:0 5px}.pain th{font-size:11px}}
+.aps{display:none}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:0 0 14px}
+.tabs button{font:600 14px Inter,sans-serif;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#p-notes h3{font:600 16px Inter,sans-serif;margin:4px 0 6px}
+#p-notes p{font-size:15px;color:var(--ink2);margin:0 0 14px;max-width:75ch}
+.credit{font-size:12px;color:var(--mute);margin:14px 0 0}.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<main><section class="band"><div class="wrap">
+<h1>US presidents' midterm pain</h1>
+<p class="lede">Job approval one year before the midterm election and on its eve, and the seat change for the president's party in the House and Senate.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-chart" aria-selected="true">Table</button><button role="tab" id="t-notes" aria-selected="false">About the data</button></div>
+<div id="p-chart" role="tabpanel">
+<div class="lg"><span><i style="background:var(--teal)"></i>Approval rose</span><span><i style="background:var(--ink2)"></i>Approval fell</span><span><i style="background:var(--D)"></i>Seats gained by Democrats</span><span><i style="background:var(--R)"></i>Seats gained by Republicans</span></div>
+<table class="pain"><thead><tr><th class="l"></th><th><span class="apl" style="display:flex;justify-content:space-between"><span>Approval one year<br>before midterm</span><span>Approval on eve<br>of midterm</span></span><span class="aps">Approval:<br>year before → eve</span></th><th></th><th>House net<br>gain/loss</th><th></th><th>Senate net<br>gain/loss</th></tr></thead><tbody id="tb"></tbody></table>
+</div>
+<div id="p-notes" role="tabpanel" hidden>
+<h3>What the table shows</h3><p>For each midterm since 1966 the president's job approval about one year before the election and shortly before it, and the net change in seats for the president's party in the House and the Senate. Presidents are listed from the most recent midterm.</p>
+<h3>Sources</h3><p id="notes"></p>
+</div>
+<p class="credit">Table: <a href="https://www.indemarge.com" target="_blank" rel="noopener">Aantekeningen in de marge</a></p>
+</div></section></main>
+<script>
+{
+const R=[
+ {n:'Donald Trump',y:2026,p:'R',a1:36,a2:38,h:-46,s:-9,cur:1,f:'*'},
+ {n:'Joe Biden',y:2022,p:'D',a1:42,a2:40,h:-10,s:2},
+ {n:'Donald Trump',y:2018,p:'R',a1:38,a2:40,h:-42,s:1},
+ {n:'Barack Obama',y:2010,p:'D',a1:53,a2:44,h:-63,s:-4},
+ {n:'George W. Bush',y:2002,p:'R',a1:87,a2:63,h:8,s:1},
+ {n:'Bill Clinton',y:1994,p:'D',a1:48,a2:46,h:-54,s:-10},
+ {n:'George H.W. Bush',y:1990,p:'R',a1:70,a2:58,h:-8,s:-1},
+ {n:'Ronald Reagan',y:1982,p:'R',a1:53,a2:42,h:-26,s:1},
+ {n:'Jimmy Carter',y:1978,p:'D',a1:55,a2:49,h:-15,s:-3},
+ {n:'Richard Nixon',y:1970,p:'R',a1:58,a2:58,h:-12,s:2},
+ {n:'Lyndon Johnson',y:1966,p:'D',a1:65,a2:44,h:-47,s:-4}];
+const sg=v=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0';
+const gain=(r,v)=>v===0?'var(--ink)':((v>0)===(r.p==='D')?'var(--D)':'var(--R)');
+function slope(r){
+  const up=r.a2>r.a1,eq=r.a2===r.a1,c=eq?'var(--mute)':up?'var(--teal)':'var(--ink2)',ar=eq?'=':up?'▲':'▼';
+  const d=(r.a2-r.a1)*0.55/2, yl=20+d, yr=20-d; // higher approval = higher on screen
+  return `<div class="wide"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><line x1="14" x2="78" y1="${yl}" y2="${yr}" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`+
+   `<div style="position:relative;margin-top:-40px;height:40px"><span style="position:absolute;left:2%;top:${yl-10}px;font-weight:600">${r.a1}</span><span style="position:absolute;right:2%;top:${yr-10}px;font-weight:600">${r.a2}${r.f||''} <span style="color:${c};font-size:11px">${ar}</span></span>`+
+   `<span style="position:absolute;left:calc(14% - 3px);top:${yl-3.5}px;width:7px;height:7px;border-radius:50%;background:${c}"></span><span style="position:absolute;left:calc(78% - 3px);top:${yr-3.5}px;width:7px;height:7px;border-radius:50%;background:${c}"></span></div></div>`+
+   `<div class="narrow" style="font-weight:600">${r.a1} → ${r.a2}${r.f||''} <span style="color:${c};font-size:11px">${ar}</span></div>`;
+}
+document.getElementById('tb').innerHTML=R.map(r=>`<tr class="${r.cur?'cur':''}"><td class="name">${r.n}<small>${r.y}${r.cur?' · preliminary':''}</small></td><td class="ap">${slope(r)}</td><td class="gap"></td><td class="seat" style="color:${gain(r,r.h)}">${sg(r.h)}</td><td class="gap"></td><td class="seat" style="color:${gain(r,r.s)}">${sg(r.s)}</td></tr>`).join('');
+document.getElementById('notes').innerHTML='Approval: Gallup, about one year before and shortly before each midterm. * Gallup stopped measuring presidential approval in 2026; the 2026 eve-of-election figure is the Silver Bulletin polling average of 2 November 2026 (Gallup, November 2025, for one year out). Seat changes 1994–2026: party composition at the start of each Congress, compiled by the author (2026 preliminary); 1966–1990: published net gains. Senate figures exclude independents.';
+const tc=document.getElementById('t-chart'),tn=document.getElementById('t-notes'),pc=document.getElementById('p-chart'),pn=document.getElementById('p-notes');
+const tab=on=>{tc.setAttribute('aria-selected',on);tn.setAttribute('aria-selected',!on);pc.hidden=!on;pn.hidden=on;};tc.onclick=()=>tab(true);tn.onclick=()=>tab(false);
+}
+</script></body></html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midterm seat swings: House and Senate since 1994</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE graphics desk of a financial newspaper, sober and exact
+   IDEA the midterm penalty: how the president's party fares two years after taking or keeping the White House
+   PICTURE diverging bars per midterm, House above Senate, coloured by the president's party; history average as dashed rule; 2026 marked as preliminary
+   COLOUR white ground, ink #14161a; Democratic blue and Republican red as semantic party colours
+   TYPE Inter Tight for title and big figures, Inter for text and labels
+   LAYOUT laptop: title across, chart two-thirds left, figures column right; phone: title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#eef1f0);--ink2:light-dark(#4a5055,#b4bcbd);--mute:light-dark(#7a8084,#848d8f);--rule:light-dark(#dfe2e3,#263235);--grid:light-dark(#eef0f1,#18242a);--teal:light-dark(#0b5d63,#5fb7bd);--field:light-dark(#e9f3f3,#11272a);--panel:light-dark(#f6f8f8,#121d20);
+--D:light-dark(#2563c9,#5b93ec);--R:light-dark(#cf3a33,#ef6a5f);--Dl:light-dark(#c9d9f3,#20324f);--Rl:light-dark(#f2cdca,#4d2422)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,3vw,36px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto;border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:10px;padding:clamp(16px,3vw,28px);background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0/.04),0 6px 24px rgb(0 0 0/.05)}
+h1{font:600 clamp(24px,3vw,34px)/1.15 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;max-width:36ch}
+.lede{color:var(--ink2);margin:0 0 24px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:500 14px Inter,sans-serif;color:var(--ink2);background:transparent;border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,select:focus-visible,.key:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+label.sel{font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:40px;padding:0 10px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px}
+.key{display:inline-flex;align-items:center;gap:7px;font:500 14px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:6px 2px;min-height:36px;cursor:pointer}
+.key i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.key[aria-pressed=false]{color:var(--mute)}
+.key[aria-pressed=false] i{opacity:.25}
+.fig{position:relative;height:clamp(420px,56vw,540px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0/.08);min-width:170px;display:none;z-index:2}
+.tip b{display:block;font-size:13px;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip span{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.tip i{width:12px;height:2px;display:inline-block}
+.tip strong{font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+aside{border-top:2px solid var(--ink)}
+aside h2{font:600 15px Inter,sans-serif;margin:10px 0 2px}
+aside p.sub{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fx{width:100%;border-collapse:collapse}
+.fx th{font:500 13px Inter,sans-serif;color:var(--mute);text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--rule)}
+.fx th:first-child{text-align:left;padding-left:0}
+.fx td{padding:10px 0 10px 8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx td:first-child{text-align:left;padding-left:0;white-space:normal}
+.fx td:first-child i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.fx .big{font:600 21px "Inter Tight",Inter,system-ui,sans-serif}
+.up{color:var(--ink)}.dn{color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);margin-top:16px}
+.lower{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.cols h3{font:600 16px Inter,sans-serif;margin:0 0 6px}
+.cols p,.cols li{font-size:15px;color:var(--ink2)}
+.cols ul{padding-left:18px;margin:0}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+.tv{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tv th,.tv td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.tv th:first-child,.tv td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tv{font-size:13px}.fx .big{font-size:19px}}
+.pill{display:inline-block;font:600 12px Inter,sans-serif;padding:1px 7px;border-radius:999px;color:#fff;margin-left:6px;vertical-align:1px}
+.pill.D{background:var(--D)}.pill.R{background:var(--R)}
+.fx td.neg{color:var(--ink)}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:0 0 16px}
+.tabs button{font:600 14px Inter,sans-serif;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#p-notes h3{margin-top:4px}
+#p-notes .cols{grid-template-columns:minmax(0,1fr);gap:8px}
+.credit{font-size:12px;color:var(--mute);margin:14px 0 0}.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1 id="ttl">Midterm seat swings: House and Senate since 1994</h1>
+<p class="lede">Change in seats at each midterm election compared with the previous Congress, seen from the party of the sitting president. Bars below zero are losses for the president's party; the colour shows which party held the White House.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-chart" aria-selected="true">Chart</button><button role="tab" id="t-notes" aria-selected="false">About the data</button></div>
+<div id="p-chart" role="tabpanel">
+<div id="chart">
+<div class="ctl">
+<div class="seg" role="group" aria-label="View"><button id="v-pres" aria-pressed="true">President's party</button><button id="v-both" aria-pressed="false">Democrats and Republicans</button></div>
+<div class="seg" role="group" aria-label="Elections"><button id="e-mid" aria-pressed="true">Midterms</button><button id="e-all" aria-pressed="false">All elections</button></div>
+</div>
+<div class="keys" id="keys"></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Bar chart of seat changes in the House and Senate at midterm elections"></svg><div class="tip" id="tip"></div></div>
+</div>
+</div>
+<div id="p-notes" role="tabpanel" hidden>
+<div class="cols">
+<div><h3>What the chart shows</h3><p>For each election the number of seats a party holds in the new Congress minus the number it held in the previous one. A midterm is the election halfway through a presidential term; the president is not on the ballot, which makes it a referendum on his first two years.</p></div>
+<div><h3>Reading the pattern</h3><p>The two exceptions, 1998 and 2002, both came at unusual moments: the impeachment of Bill Clinton and the aftermath of 11 September 2001. In the Senate the swing is smaller and less regular, because only a third of the seats is contested and the map of seats up for election matters as much as the national mood.</p></div>
+<div><h3>Notes on the data</h3><ul><li>Party composition at the start of each Congress. Small differences from published net gains arise from vacancies and special elections between elections.</li><li>2018 Senate: against the previous Congress the Republican gain is one seat, because Republicans had lost a seat in the 2017 Alabama special election.</li><li>Senate figures count party seats only; independents who caucus with the Democrats are shown separately in the table.</li></ul></div>
+<div><h3>Sources</h3><p>Party composition of each Congress, compiled by the author (House of Representatives and Senate, 1990–2024). 2026: House from the Associated Press count as of 27 November 2026, when 3 seats had not yet been counted as won for either party; Senate from the author's compilation; all Senate seats are filled. The Republican Senate seat that was vacant at the start of the 119th Congress (January 2025) is counted as Republican.</p></div>
+</div>
+<details><summary>Table with all values</summary><div class="scroll"><table class="tv" id="tv"></table></div></details>
+</div>
+<p class="credit">Chart: <a href="https://www.indemarge.com" target="_blank" rel="noopener">Aantekeningen in de marge</a></p>
+</div></section>
+</main>
+<script>
+const DATA=[{"y":1992,"mid":false,"p":"George H.W. Bush","pp":"R","hD":-9,"hR":9,"sD":1,"sR":-1,"H":[258,176,0],"S":[57,43,0]},{"y":1994,"mid":true,"p":"Bill Clinton","pp":"D","hD":-54,"hR":54,"sD":-10,"sR":10,"H":[204,230,0],"S":[47,53,0]},{"y":1996,"mid":false,"p":"Bill Clinton","pp":"D","hD":3,"hR":-4,"sD":-2,"sR":2,"H":[207,226,0],"S":[45,55,0]},{"y":1998,"mid":true,"p":"Bill Clinton","pp":"D","hD":4,"hR":-3,"sD":0,"sR":0,"H":[211,223,0],"S":[45,55,0]},{"y":2000,"mid":false,"p":"Bill Clinton","pp":"D","hD":0,"hR":-2,"sD":5,"sR":-5,"H":[211,221,0],"S":[50,50,0]},{"y":2002,"mid":true,"p":"George W. Bush","pp":"R","hD":-7,"hR":8,"sD":-2,"sR":1,"H":[204,229,0],"S":[48,51,1]},{"y":2004,"mid":false,"p":"George W. Bush","pp":"R","hD":-3,"hR":3,"sD":-4,"sR":4,"H":[201,232,0],"S":[44,55,1]},{"y":2006,"mid":true,"p":"George W. Bush","pp":"R","hD":32,"hR":-30,"sD":5,"sR":-6,"H":[233,202,0],"S":[49,49,2]},{"y":2008,"mid":false,"p":"George W. Bush","pp":"R","hD":23,"hR":-24,"sD":6,"sR":-8,"H":[256,178,0],"S":[55,41,2]},{"y":2010,"mid":true,"p":"Barack Obama","pp":"D","hD":-63,"hR":64,"sD":-4,"sR":6,"H":[193,242,0],"S":[51,47,2]},{"y":2012,"mid":false,"p":"Barack Obama","pp":"D","hD":7,"hR":-9,"sD":2,"sR":-2,"H":[200,233,0],"S":[53,45,2]},{"y":2014,"mid":true,"p":"Barack Obama","pp":"D","hD":-12,"hR":14,"sD":-9,"sR":9,"H":[188,247,0],"S":[44,54,2]},{"y":2016,"mid":false,"p":"Barack Obama","pp":"D","hD":6,"hR":-6,"sD":2,"sR":-2,"H":[194,241,0],"S":[46,52,2]},{"y":2018,"mid":true,"p":"Donald Trump","pp":"R","hD":41,"hR":-42,"sD":-1,"sR":1,"H":[235,199,0],"S":[45,53,2]},{"y":2020,"mid":false,"p":"Donald Trump","pp":"R","hD":-13,"hR":12,"sD":1,"sR":-2,"H":[222,211,0],"S":[46,51,2]},{"y":2022,"mid":true,"p":"Joe Biden","pp":"D","hD":-10,"hR":11,"sD":2,"sR":-2,"H":[212,222,0],"S":[48,49,3]},{"y":2024,"mid":false,"p":"Joe Biden","pp":"D","hD":3,"hR":-3,"sD":-3,"sR":4,"H":[215,219,0],"S":[45,53,2]},{"y":2026,"mid":true,"p":"Donald Trump","pp":"R","hD":null,"hR":-46,"sD":9,"sR":-9,"H":[259,173,0],"S":[54,44,2]}];
+{const L=DATA[DATA.length-1],P=DATA[DATA.length-2];if(L.hD==null)L.hD=L.H[0]-P.H[0];}
+{
+const svg=document.getElementById('svg'),fig=document.getElementById('fig'),tip=document.getElementById('tip');
+let view='pres',elec='mid',hover=null;
+const last=n=>n.split(' ').slice(-1)[0];
+const sg=v=>v==null?'–':(v>0?'+':v<0?'−':'±')+Math.abs(v);
+const pc=(r,ch)=>ch==='H'?(r.pp==='D'?r.hD:r.hR):(r.pp==='D'?r.sD:r.sR);
+const MID=DATA.filter(r=>r.mid), HIST=MID.filter(r=>r.y<2026);
+const avg=ch=>HIST.reduce((a,r)=>a+pc(r,ch),0)/HIST.length;
+const prelim=r=>r.y===2026;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function keys(){
+  const k=document.getElementById('keys');
+  const items=view==='pres'
+    ?[['D','Democratic president'],['R','Republican president'],['hatch','2026 House, preliminary'],['avg','Average of midterms 1994–2022']]
+    :[['D','Democrats'],['R','Republicans'],['hatch','2026 House, preliminary']];
+  k.innerHTML=items.map(([c,t])=>{
+    const sw=c==='avg'?'<i style="height:0;border-top:2px dashed var(--ink);border-radius:0"></i>'
+      :c==='hatch'?'<i style="height:10px;width:14px;background:repeating-linear-gradient(135deg,var(--ink2) 0 2px,transparent 2px 5px);border:1px solid var(--ink2)"></i>'
+      :`<i style="height:10px;width:14px;background:var(--${c})"></i>`;
+    return `<span class="key" style="cursor:default">${sw}${t}</span>`;}).join('');
+}
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,narrow=W<560;
+  const rows=elec==='mid'?MID:DATA;
+  const m={l:44,r:view==='pres'?(narrow?50:70):12,t:26,b:narrow?40:52},gap=46;
+  const ph=(H-m.t-m.b-gap), hH=ph*0.58, hS=ph*0.42;
+  const panels=[{ch:'H',name:'House of Representatives',top:m.t,h:hH},{ch:'S',name:'Senate',top:m.t+hH+gap,h:hS}];
+  const bw=(W-m.l-m.r)/rows.length, cx=i=>m.l+bw*(i+.5);
+  let s=`<defs>${['D','R'].map(p=>`<pattern id="h${p}" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--${p}l)"/><rect width="3" height="6" fill="var(--${p})"/></pattern>`).join('')}</defs>`;
+  panels.forEach(P=>{
+    const vals=[0];rows.forEach(r=>{if(view==='pres')vals.push(pc(r,P.ch));else vals.push(P.ch==='H'?r.hD:r.sD,P.ch==='H'?r.hR:r.sR);});
+    let lo=Math.min(...vals),hi=Math.max(...vals);const pad=(hi-lo)*.12||5;lo-=pad;hi+=pad;
+    const step=[1,2,5,10,20,25,50].find(st=>(hi-lo)/st<=(P.ch==='H'?6:4));lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+    const y=v=>P.top+(hi-v)/(hi-lo)*P.h;
+    s+=`<text x="${m.l}" y="${P.top-10}" style="fill:var(--ink);font-weight:600">${P.name}</text>`;
+    for(let v=lo;v<=hi+1e-9;v+=step){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v>0?'+'+v:v}</text>`;}
+    rows.forEach((r,i)=>{
+      const dim=elec==='all'&&!r.mid;
+      const bars=view==='pres'?[{p:r.pp,v:pc(r,P.ch)}]:[{p:'D',v:P.ch==='H'?r.hD:r.sD},{p:'R',v:P.ch==='H'?r.hR:r.sR}];
+      const inner=Math.min(bw*(view==='pres'?.62:.8),view==='pres'?44:64), w=inner/bars.length-(bars.length>1?2:0);
+      bars.forEach((b,j)=>{
+        const x0=cx(i)-inner/2+j*(w+(bars.length>1?4:0)), y0=y(0), y1=y(b.v), top=Math.min(y0,y1), hgt=Math.max(Math.abs(y1-y0),b.v===0?0:1.5);
+        const fill=prelim(r)&&P.ch==='H'?`url(#h${b.p})`:`var(--${b.p})`, rr=Math.min(4,w/2,hgt);
+        const d=b.v>=0?`M${x0},${y0}V${top+rr}Q${x0},${top} ${x0+rr},${top}H${x0+w-rr}Q${x0+w},${top} ${x0+w},${top+rr}V${y0}Z`
+                       :`M${x0},${y0}V${top+hgt-rr}Q${x0},${top+hgt} ${x0+rr},${top+hgt}H${x0+w-rr}Q${x0+w},${top+hgt} ${x0+w},${top+hgt-rr}V${y0}Z`;
+        if(b.v!==0)s+=`<path d="${d}" fill="${fill}" opacity="${dim?.35:1}" ${hover===i?'stroke="var(--ink)" stroke-width="1.5"':''}/>`;
+        else s+=`<line x1="${x0}" x2="${x0+w}" y1="${y0}" y2="${y0}" stroke="var(--${b.p})" stroke-width="3" opacity="${dim?.35:1}"/>`;
+        if(!dim&&w>=14&&(view==='pres'||!narrow)){const ly=b.v>=0?top-6:top+hgt+15;s+=`<text x="${x0+w/2}" y="${ly}" text-anchor="middle" style="fill:var(--ink);font-weight:600;font-size:${bars.length>1?11:13}px">${sg(b.v)}</text>`;}
+      });
+    });
+    s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+    if(view==='pres'){const a=avg(P.ch);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(a)}" y2="${y(a)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-m.r+6}" y="${y(a)-4}" style="fill:var(--ink);font-size:12px">avg</text><text x="${W-m.r+6}" y="${y(a)+12}" style="fill:var(--ink);font-size:12px;font-weight:600">${a.toFixed(1).replace('-','−')}</text>`;}
+  });
+  const by=H-m.b;
+  rows.forEach((r,i)=>{
+    const show=!narrow||elec==='mid'||i%2===0;if(!show)return;
+    s+=`<text x="${cx(i)}" y="${by+18}" text-anchor="middle" style="fill:var(--ink);font-weight:${r.mid?600:400}">${narrow?"’"+String(r.y).slice(2):r.y}</text>`;
+    if(elec==='mid'||(!narrow&&r.mid))s+=`<text x="${cx(i)}" y="${by+34}" text-anchor="middle" style="fill:var(--${r.pp});font-size:12px">${narrow?r.pp:last(r.p)}</text>`;
+  });
+  rows.forEach((r,i)=>{s+=`<rect x="${m.l+bw*i}" y="${m.t-20}" width="${bw}" height="${H-m.t}" fill="transparent" data-i="${i}"/>`;});
+  svg.innerHTML=s;
+  svg.onpointermove=e=>{const t=e.target.closest('rect[data-i]');if(!t)return;const i=+t.dataset.i;if(i!==hover){hover=i;draw();}showTip(rows[i],cx(i),W);};
+  svg.onpointerleave=()=>{hover=null;tip.style.display='none';draw();};
+}
+function showTip(r,px,W){
+  const row=(a,b)=>`<div><span>${a}</span><strong>${b}</strong></div>`;
+  tip.innerHTML=`<b>${r.y}${r.mid?' (midterm)':''}${prelim(r)?' – House preliminary':''}</b>`+
+    row('President',`${esc(r.p)} (${r.pp})`)+
+    row('House: Democrats',sg(r.hD))+row('House: Republicans',sg(r.hR))+row('House after (D–R)',`${r.H[0]}–${r.H[1]}`)+
+    row('Senate: Democrats',sg(r.sD))+row('Senate: Republicans',sg(r.sR))+row('Senate after (D–R'+(r.S[2]?', +'+r.S[2]+' ind.':'')+')',`${r.S[0]}–${r.S[1]}`);
+  tip.style.display='block';tip.style.minWidth='230px';const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,px+(px>W/2?-tw-14:14)))+'px';tip.style.top='8px';
+}
+function figs(){
+  const tv=document.getElementById('tv');
+  tv.innerHTML='<tr><th>Year</th><th>President</th><th>House D</th><th>House R</th><th>House after</th><th>Senate D</th><th>Senate R</th><th>Senate after</th></tr>'+
+    DATA.map(x=>`<tr><td>${x.y}${x.mid?' *':''}</td><td>${esc(x.p)} (${x.pp})</td><td>${sg(x.hD)}</td><td>${sg(x.hR)}</td><td>${x.H[0]}–${x.H[1]}</td><td>${sg(x.sD)}</td><td>${sg(x.sR)}</td><td>${x.S[0]}–${x.S[1]}${x.S[2]?' +'+x.S[2]+' ind.':''}</td></tr>`).join('')+
+    '<tr><td colspan="8" style="text-align:left;color:var(--mute)">* midterm election. Changes against the previous Congress; 1992 against 1990.</td></tr>';
+}
+const set=(a,b,on)=>{a.setAttribute('aria-pressed',on);b.setAttribute('aria-pressed',!on);};
+const vp=document.getElementById('v-pres'),vb=document.getElementById('v-both'),em=document.getElementById('e-mid'),ea=document.getElementById('e-all');
+vp.onclick=()=>{view='pres';set(vp,vb,true);keys();draw();};vb.onclick=()=>{view='both';set(vp,vb,false);keys();draw();};
+em.onclick=()=>{elec='mid';set(em,ea,true);draw();};ea.onclick=()=>{elec='all';set(em,ea,false);draw();};
+const tc=document.getElementById('t-chart'),tn=document.getElementById('t-notes'),pc_=document.getElementById('p-chart'),pn=document.getElementById('p-notes');
+const tab=on=>{tc.setAttribute('aria-selected',on);tn.setAttribute('aria-selected',!on);pc_.hidden=!on;pn.hidden=on;if(on)draw();};
+tc.onclick=()=>tab(true);tn.onclick=()=>tab(false);
+keys();figs();draw();new ResizeObserver(()=>draw()).observe(fig);
+}
+
+</script></body></html>

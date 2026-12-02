@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchasing power by income group, 2024–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef1f0);--ink2:light-dark(#4a5055,#b4bcbd);--mute:light-dark(#7a8084,#848d8f);--rule:light-dark(#dfe2e3,#263235);--grid:light-dark(#eef0f1,#18242a);--teal:light-dark(#0b5d63,#5fb7bd);
+--inc:light-dark(#2563eb,#4b83f0);--tax:light-dark(#60a5fa,#7fb6fb);--house:light-dark(#a16207,#c98a2b);--health:light-dark(#ca8a04,#d9a329);--gas:light-dark(#78716c,#a29b96);--food:light-dark(#d6a35c,#c99448);--tar:light-dark(#b91c1c,#e0504a);--other:light-dark(#d6d3d1,#57534e);--ik:light-dark(#d97706,#f08c1f);--start:light-dark(#9ca3af,#6b7280);--end:light-dark(#111827,#e5e7eb)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.band{padding:clamp(16px,2.5vw,32px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto;border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:10px;padding:clamp(16px,3vw,28px);box-shadow:0 1px 2px rgb(0 0 0/.04),0 6px 24px rgb(0 0 0/.05)}
+h1{font:600 clamp(22px,2.6vw,30px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--ink2);margin:0 0 14px;max-width:70ch;font-size:15px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:0 0 14px}
+.tabs button{font:600 14px Inter,sans-serif;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.card{font:inherit;text-align:left;border:1px solid var(--rule);border-radius:8px;background:none;color:var(--ink);padding:10px 12px;cursor:pointer}
+.card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card .g{font:600 13px Inter,sans-serif;color:var(--ink2)}.card .v{font:600 26px/1.1 "Inter Tight",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.card .d{font-size:12.5px;color:var(--mute)}
+.fig{position:relative}svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:12.5px Inter,sans-serif;fill:var(--ink2)}svg .lab{fill:var(--ink)}svg .val{fill:var(--ink);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;max-width:280px;box-shadow:0 4px 14px rgb(0 0 0/.12);display:none}
+.tip b{display:block;margin-bottom:2px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+#p-notes h3{font:600 16px Inter,sans-serif;margin:4px 0 6px}#p-notes p,#p-notes li{font-size:15px;color:var(--ink2);max-width:75ch}#p-notes p{margin:0 0 14px}
+@media(max-width:600px){.cards{gap:6px}.card{padding:8px}.card .v{font-size:21px}.card .g{font-size:12px}.card .d{display:none}}
+.credit{font-size:12px;color:var(--mute);margin:14px 0 0}.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<main><section class="band"><div class="wrap">
+<h1>Purchasing power by income group, 2024–2026</h1>
+<p class="lede">Real disposable income index, 2024-Q3 = 100. Each bar shows how income growth, price increases by category and policy add up to the change in purchasing power through 2026-Q3.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-chart" aria-selected="true">Chart</button><button role="tab" id="t-notes" aria-selected="false">About the data</button></div>
+<div id="p-chart" role="tabpanel">
+<div class="cards" id="cards" role="group" aria-label="Income group"></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Waterfall chart of purchasing power"></svg><div class="tip" id="tip"></div></div>
+<p class="note">Contributions in percentage points. Hover over a bar for an explanation.</p>
+</div>
+<div id="p-notes" role="tabpanel" hidden>
+<h3>What the chart shows</h3><p>For three income groups (bottom, middle and top 20% by disposable income) the chart decomposes the change in real disposable income between 2024-Q3 and 2026-Q3: nominal income growth, price increases per spending category, and the effect of federal policy (2025 tax cuts and benefit cuts). Tariffs are shown as part of the price increase.</p>
+<h3>How it is calculated</h3><ul>
+<li>Income growth: weekly earnings of full-time workers (10th percentile, median, 90th percentile; BLS Current Population Survey) for the wage share, and the Social Security cost-of-living adjustments for 2025 and 2026 for the benefit share (39%, 26% and 7% of income, based on CBO).</li>
+<li>Prices: BLS consumer price index by income quintile (R-CPI-I) through December 2025, CPI-U thereafter. Housing, health care, energy and food are weighted with the expenditure shares of each quintile from BEA Working Paper 2025-9; the remainder is other prices.</li>
+<li>Tariffs: Yale Budget Lab distributional estimate (tariffs as of November 2025) scaled to the lower 2026 tariff level after the Supreme Court ruling, taken out of other prices so nothing is counted twice.</li>
+<li>Policy: CBO distributional analysis of the 2025 reconciliation act (P.L. 119-21) for 2026, with an own estimate of lost SNAP benefits based on USDA enrolment data.</li></ul>
+<h3>Limitations</h3><p>This is an approximation, not a measurement. Contributions are added up and spending is set equal to income; for the bottom group, which spends more than it earns, price pressure is therefore if anything understated. Measured household income after 2024 is not yet available. The policy effects are estimates relative to a situation without the policies; the other components are observed.</p>
+<h3>Sources</h3><p>BLS (CPI, R-CPI-I, CPS earnings), BEA Working Paper 2025-9, Social Security Administration, Congressional Budget Office, Yale Budget Lab, USDA. Calculations: workbook “VS kosten vs inkomen onderkant 2006–2026”, sheet Koopkracht.</p>
+</div>
+<p class="credit">Chart: <a href="https://www.indemarge.com" target="_blank" rel="noopener">Aantekeningen in de marge</a></p>
+</div></section></main>
+<script>
+const D={"Q1": {"inc": 4.81, "house": -1.38, "health": -0.94, "gas": -0.67, "food": -0.48, "tar": -1.56, "other": -0.87, "tax": 0.78, "ik": -0.78, "end": 98.9, "wage": 4.4, "ben": 39, "price": 5.9}, "Q3": {"inc": 5.65, "house": -1.26, "health": -0.95, "gas": -0.69, "food": -0.39, "tar": -1.05, "other": -1.32, "tax": 1.34, "ik": -0.04, "end": 101.29, "wage": 5.8, "ben": 26, "price": 5.7}, "Q5": {"inc": 4.84, "house": -1.19, "health": -0.58, "gas": -0.52, "food": -0.3, "tar": -0.74, "other": -2.37, "tax": 2.62, "ik": -0.04, "end": 101.72, "wage": 4.8, "ben": 7, "price": 5.7}};
+const G=[['Q1','Bottom 20%','10th percentile wage'],['Q3','Middle 20%','median wage'],['Q5','Top 20%','90th percentile wage']];
+const SHORT={start:'Start 2024-Q3',inc:'Income growth',house:'Housing',health:'Health care',gas:'Energy and fuel',food:'Food',tar:'Tariffs (est.)',other:'Other prices',tax:'Tax cuts',ik:'Benefit cuts',end:'Result 2026-Q3'};
+const STEPS=[['start','Starting point 2024-Q3','Real disposable income indexed to 100.'],
+['inc','Income growth','Nominal growth of wages and benefits, weighted by the benefit share of income.'],
+['house','Housing','Rise in shelter costs, weighted by the housing share of spending.'],
+['health','Health care','Rise in medical care prices, weighted by the health share of spending.'],
+['gas','Energy and fuel','Rise in gasoline prices (about +22%), weighted by the energy share of spending.'],
+['food','Food','Rise in food-at-home prices, weighted by the food share of spending.'],
+['tar','Tariffs (estimated)','Estimated price effect of the tariffs, taken out of other prices.'],
+['other','Other prices','All other price increases: cars, other goods, financial and other services.'],
+['tax','2025 tax cuts','Effect of the 2025 reconciliation act on federal taxes and cash transfers in 2026 (CBO).'],
+['ik','Benefit cuts (SNAP, Medicaid)','Lost in-kind benefits in 2026: CBO estimate or observed SNAP losses, whichever is larger.'],
+['end','Real disposable income 2026-Q3','Sum of all contributions.']];
+let cur='Q1';
+const fmt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1);
+const cards=document.getElementById('cards');
+cards.innerHTML=G.map(([k,n,w])=>`<button class="card" data-k="${k}" aria-pressed="${k===cur}"><div class="g">${n}</div><div class="v">${D[k].end.toFixed(1)}</div><div class="d">${w} ${fmt(D[k].wage)}% · benefits ${D[k].ben}% of income</div></button>`).join('');
+cards.onclick=e=>{const b=e.target.closest('.card');if(!b)return;cur=b.dataset.k;cards.querySelectorAll('.card').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===cur));draw();};
+const svg=document.getElementById('svg'),tip=document.getElementById('tip'),fig=document.getElementById('fig');
+function draw(){
+  const W=fig.clientWidth,narrow=W<560,lw=narrow?104:230,rh=narrow?30:32,H=STEPS.length*rh+34,x0=lw+8,x1=W-46;
+  const lo=96,hi=107,X=v=>x0+(v-lo)/(hi-lo)*(x1-x0);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const d=D[cur];let lvl=100,s='';
+  for(let t=lo;t<=hi;t+=(narrow?4:2)){s+=`<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="${H-24}" stroke="var(--grid)"/><text x="${X(t)}" y="${H-6}" text-anchor="middle">${t}</text>`;}
+  s+=`<line x1="${X(100)}" x2="${X(100)}" y1="0" y2="${H-24}" stroke="var(--mute)" stroke-dasharray="3 3"/>`;
+  STEPS.forEach(([k,lab],i)=>{const y=i*rh+4,bh=rh-10;let a,b,v,txt,fill=`var(--${k})`;
+    if(k==='start'){a=lo;b=100;txt='100';}else if(k==='end'){a=lo;b=d.end;txt=d.end.toFixed(1);}
+    else{v=d[k];a=lvl;b=lvl+v;txt=Math.abs(v)<0.05?'≈0':fmt(v);
+      s+=`<line x1="${X(lvl)}" x2="${X(lvl)}" y1="${y-10+bh}" y2="${y}" stroke="var(--mute)" stroke-width=".6"/>`;lvl=b;}
+    const L=Math.min(X(a),X(b)),Wd=Math.max(Math.abs(X(b)-X(a)),1.5);
+    s+=`<text class="lab" x="${lw}" y="${y+bh/2+4}" text-anchor="end" style="font-weight:${k==='end'||k==='start'?600:400}">${narrow?SHORT[k]:lab}</text>`;
+    s+=`<rect data-i="${i}" x="${L}" y="${y}" width="${Wd}" height="${bh}" rx="3" fill="${fill}"/>`;
+    s+=`<text class="val" x="${Math.max(X(a),X(b))+6}" y="${y+bh/2+4}" style="font-weight:${k==='end'?700:500}">${txt}</text>`;
+    s+=`<rect data-i="${i}" x="0" y="${y-4}" width="${W}" height="${rh}" fill="transparent"/>`;});
+  svg.innerHTML=s;
+}
+svg.addEventListener('pointermove',e=>{const r=e.target.closest('rect[data-i]');if(!r){tip.style.display='none';return;}
+  const i=+r.dataset.i,[k,lab,ex]=STEPS[i],d=D[cur];const v=k==='start'?'100':k==='end'?d.end.toFixed(1):fmt(d[k])+' points';
+  tip.innerHTML=`<b>${lab}: ${v}</b>${ex}`;tip.style.display='block';const fr=fig.getBoundingClientRect();
+  let x=e.clientX-fr.left+14;if(x+tip.offsetWidth>fr.width)x=e.clientX-fr.left-tip.offsetWidth-14;tip.style.left=Math.max(0,x)+'px';tip.style.top=(e.clientY-fr.top+12)+'px';});
+svg.addEventListener('pointerleave',()=>tip.style.display='none');
+const tc=document.getElementById('t-chart'),tn=document.getElementById('t-notes'),pc=document.getElementById('p-chart'),pn=document.getElementById('p-notes');
+const tab=on=>{tc.setAttribute('aria-selected',on);tn.setAttribute('aria-selected',!on);pc.hidden=!on;pn.hidden=on;if(on)draw();};tc.onclick=()=>tab(true);tn.onclick=()=>tab(false);
+draw();new ResizeObserver(()=>draw()).observe(fig);
+</script>
+</body></html>

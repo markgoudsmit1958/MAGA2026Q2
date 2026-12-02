@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGA index: economic performance since the inauguration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: graphics desk of a financial newspaper, sober and exact
+   IDEA a central bank bulletin chart page: finding as title, one wide chart, a ruled column of figures
+   PICTURE the five smoothed index lines since 2021-Q2, the period after 2024-Q4 shaded, 100 as reference rule
+   COLOUR white ground, ink #14161a, deep teal #0b5d63 for the period field; five categorical series hues
+   TYPE one family: Inter Tight for title and big figures, Inter for text and labels
+   LAYOUT laptop: title across, chart two-thirds left, figures column right; phone: title, chart, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#eef1f0);--ink2:light-dark(#4a5055,#b4bcbd);--mute:light-dark(#7a8084,#848d8f);--rule:light-dark(#dfe2e3,#263235);--grid:light-dark(#eef0f1,#18242a);--teal:light-dark(#0b5d63,#5fb7bd);--field:light-dark(#e9f3f3,#11272a);--panel:light-dark(#f6f8f8,#121d20);
+--NL:light-dark(#2a78d6,#3987e5);--CH:light-dark(#eb6834,#d95926);--UK:light-dark(#1baf7a,#199e70);--US:light-dark(#eda100,#c98500);--EU:light-dark(#e87ba4,#d55181)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(16px,2.5vw,32px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto;border:1px solid var(--rule);border-top:3px solid var(--ink);border-radius:10px;padding:clamp(16px,3vw,28px);background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0/.04),0 6px 24px rgb(0 0 0/.05)}
+h1{font:600 clamp(22px,2.6vw,30px)/1.15 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lede{color:var(--ink2);margin:0 0 14px;max-width:70ch;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{font:500 14px Inter,sans-serif;color:var(--ink2);background:transparent;border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,select:focus-visible,.key:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+label.sel{font-size:14px;color:var(--ink2);display:flex;gap:8px;align-items:center}
+select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:40px;padding:0 10px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 6px}
+.key{display:inline-flex;align-items:center;gap:7px;font:500 14px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:6px 2px;min-height:36px;cursor:pointer}
+.key i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.key[aria-pressed=false]{color:var(--mute)}
+.key[aria-pressed=false] i{opacity:.25}
+.fig{position:relative;height:clamp(280px,38vw,370px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgb(0 0 0/.08);min-width:170px;display:none;z-index:2}
+.tip b{display:block;font-size:13px;margin-bottom:4px}
+.tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip span{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+.tip i{width:12px;height:2px;display:inline-block}
+.tip strong{font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--mute);margin:10px 0 0}
+aside{border-top:2px solid var(--ink)}
+aside h2{font:600 15px Inter,sans-serif;margin:10px 0 2px}
+aside p.sub{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fx{width:100%;border-collapse:collapse}
+.fx th{font:500 13px Inter,sans-serif;color:var(--mute);text-align:right;padding:6px 0 6px 8px;border-bottom:1px solid var(--rule)}
+.fx th:first-child{text-align:left;padding-left:0}
+.fx td{padding:10px 0 10px 8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx td:first-child{text-align:left;padding-left:0;white-space:normal}
+.fx td:first-child i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle}
+.fx .big{font:600 21px "Inter Tight",Inter,system-ui,sans-serif}
+.up{color:var(--ink)}.dn{color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2);margin-top:16px}
+.lower{border-top:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px}
+.cols h3{font:600 16px Inter,sans-serif;margin:0 0 6px}
+.cols p,.cols li{font-size:15px;color:var(--ink2)}
+.cols ul{padding-left:18px;margin:0}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+.tv{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tv th,.tv td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+.tv th:first-child,.tv td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tv{font-size:13px}.fx .big{font-size:19px}}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:0 0 14px}
+.tabs button{font:600 14px Inter,sans-serif;color:var(--ink2);background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;margin-bottom:-1px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#p-notes .cols{grid-template-columns:minmax(0,1fr);gap:8px}
+.pace{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin-top:6px}
+.pace th{font:500 12px/1.3 Inter,sans-serif;color:var(--ink2);text-align:right;padding:4px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+.pace th:first-child,.pace td:first-child{text-align:left}
+.pace td{padding:5px 8px;text-align:right;border-bottom:1px solid var(--grid)}
+.pace td.db{width:34%;padding:0 6px}
+.pace td i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:7px;vertical-align:3px}
+.pace svg{display:block;width:100%;height:20px;overflow:visible}
+h2.ph{font:600 16px/1.3 "Inter Tight",Inter,sans-serif;margin:4px 0 2px}
+.psub{font-size:13px;color:var(--mute);margin:0 0 6px}
+.pnote{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+@media(max-width:560px){.pace td.db{display:none}.pace th.db{display:none}.pace{font-size:13px}}
+.pctl{margin:6px 0 4px}
+.credit{font-size:12px;color:var(--mute);margin:14px 0 0}.credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap">
+<h1 id="ttl">MAGA Index: economic performance since the inauguration</h1>
+<p class="lede">Composite index by country, 2024-Q4 = 100 (the last quarter before the inauguration). It measures change, not level.</p>
+<div class="tabs" role="tablist"><button role="tab" id="t-chart" aria-selected="true">Chart</button><button role="tab" id="t-pace" aria-selected="false">Before and after</button><button role="tab" id="t-notes" aria-selected="false">About the index</button></div>
+<div id="p-chart" role="tabpanel">
+<div id="chart">
+<div class="ctl">
+<label class="sel" for="ind">Indicator <select id="ind"></select></label>
+<div class="seg" role="group" aria-label="Period"><button id="p-all" aria-pressed="true">From 2021-Q2</button><button id="p-trump" aria-pressed="false">Since 2024-Q4</button></div>
+</div>
+<div class="keys" id="keys"></div>
+<div class="fig" id="fig"><svg id="svg" role="img" aria-label="Line chart of the MAGA index by country"></svg><div class="tip" id="tip"></div></div>
+</div>
+</div>
+<div id="p-pace" role="tabpanel" hidden>
+<h2 class="ph" id="ph">Average change per quarter, before and after the inauguration</h2>
+<div class="ctl pctl"><label class="sel" for="ind2">Indicator <select id="ind2"></select></label></div>
+<p class="psub" id="psub"></p>
+<table class="pace"><thead><tr><th>Country</th><th>Before<br>2021-Q2 → 2024-Q4</th><th>After<br>2024-Q4 → 2026-Q2</th><th class="db"><span id="dbk"></span></th><th>Difference</th></tr></thead><tbody id="pb"></tbody></table>
+<p class="pnote">The period before includes the recovery from the pandemic and the 2022 inflation shock; for most indicators this lifts the earlier pace.</p>
+</div>
+<div id="p-notes" role="tabpanel" hidden>
+<div class="cols">
+<div><h3>What the index measures</h3><p>Eight components per country, each indexed to 2024-Q4 = 100 and standardised so that every component weighs equally in the movement of the index. The composite is their unweighted average. Employment rate and unemployment are averaged into a single labour-market component.</p></div>
+<div><h3>How components are calculated</h3><ul><li>Trade balance in goods and government budget balance: change in % of GDP, 1 percentage point = 1 index point; the budget balance is compared with the same quarter of 2024 to remove seasonal patterns.</li><li>Inflation and unemployment: inverted, lower is better.</li><li>GDP per capita and value added in manufacturing and services: real (volume) terms, current value relative to the base.</li><li>Real wage per employee: compensation per employee divided by consumer prices (seasonally adjusted), relative to the base. It replaced household disposable income in version 10.</li></ul></div>
+<div><h3>Reading the chart</h3><p>A value above 100 means improvement since the end of 2024, not a higher level than other countries. The path before 2024-Q4 shows the recovery from the pandemic and the 2022 inflation shock. Government debt is calculated in the data file but not included in the index. Lines are smoothed between quarterly observations; hover to see the actual quarterly values.</p></div>
+<div><h3>Sources</h3><p>MAGA index data file 2026-Q2, version 10: OECD, Eurostat, BEA, ONS, BFS and EFV. United Kingdom 2026-Q2 real wage estimated from ONS average weekly earnings.</p></div>
+</div>
+<details><summary>Table with all values</summary><div class="scroll"><table class="tv" id="tv"></table></div></details>
+</div>
+<p class="credit">Chart: <a href="https://www.indemarge.com" target="_blank" rel="noopener">Aantekeningen in de marge</a></p>
+</div></section>
+</main>
+<script>
+const D={"q":["2021-Q2","2021-Q3","2021-Q4","2022-Q1","2022-Q2","2022-Q3","2022-Q4","2023-Q1","2023-Q2","2023-Q3","2023-Q4","2024-Q1","2024-Q2","2024-Q3","2024-Q4","2025-Q1","2025-Q2","2025-Q3","2025-Q4","2026-Q1","2026-Q2"],"series":[{"k":"NL","n":"Netherlands"},{"k":"CH","n":"Switzerland"},{"k":"UK","n":"United Kingdom"},{"k":"US","n":"United States"},{"k":"EU","n":"European Union"}],"ind":[{"id":"comb","n":"Composite index","v":{"NL":[97.48,98.484,98.056,97.91,98.116,97.395,97.689,98.301,98.324,98.605,99.262,99.182,99.686,99.879,100,100.036,100.255,100.343,100.668,100.46,100.558],"CH":[97.024,98.441,98.905,98.777,98.899,98.937,98.722,98.704,98.714,98.893,99.046,99.076,99.486,99.483,100,100.371,100.305,99.921,99.719,99.753,100.419],"UK":[98.939,99.38,99.622,99.432,98.907,98.685,98.443,98.503,98.744,98.962,99.215,99.478,99.768,99.93,100,100.141,100.011,100.027,100.141,100.671,100.709],"US":[96.277,96.957,97.903,97.731,97.455,97.712,97.838,97.921,98.313,98.817,99.243,99.315,99.651,99.898,100,99.724,100.208,100.537,100.563,100.892,101.083],"EU":[97.125,98.046,98.051,98.032,97.672,97.402,97.148,97.512,97.96,98.447,98.914,99.328,99.579,99.863,100,100.247,100.274,100.418,100.528,100.543,100.615]}},{"id":"i_tb","n":"Trade balance in goods (% of GDP)","v":{"NL":[100.941,100.715,98.367,96.373,95.067,94.308,95.504,97.108,97.202,98.434,98.909,99.324,100.123,100.217,100,100.257,100.47,99.653,100.384,99.581,99.183],"CH":[99.355,100.565,101.201,100.2,99.159,97.993,96.344,96.494,96.892,97.254,97.439,97.251,98.023,98.249,100,100.977,100.816,100.225,98.174,96.731,96.22],"UK":[102.224,101.695,101.557,99.34,97.714,97.325,96.544,97.272,97.958,98.552,99.161,100.143,100.201,100.114,100,99.917,100.096,99.741,99.847,99.522,99.256],"US":[99.246,99.165,99.137,98.804,98.647,98.855,99.152,99.78,100.179,100.439,100.593,100.642,100.621,100.345,100,98.874,99.178,99.561,100.177,101.66,101.57],"EU":[101.655,100.835,99.087,97.387,95.595,93.824,93.645,94.626,95.963,97.757,98.953,99.645,100.082,100.177,100,99.958,99.778,99.695,99.654,99.25,98.912]}},{"id":"i_cpi","n":"Inflation (inverted)","v":{"NL":[101.372,101.253,99.351,97.396,96.29,93.872,94.613,97.996,98.712,100.957,102.247,100.63,100.728,100.222,100,100.253,100.35,100.68,100.696,101.008,100.593],"CH":[100.121,99.872,99.433,98.974,98.318,98.01,98.338,98.142,98.915,99.309,99.3,99.631,99.486,99.704,100,100.222,100.48,100.338,100.439,100.36,100.076],"UK":[100.951,100.512,99.268,98.464,96.708,96.122,95.61,95.903,96.854,97.878,99.268,99.634,100.366,100.366,100,99.854,99.488,99.488,99.854,100.073,100.366],"US":[98.461,98.105,97.114,96.18,95.69,95.914,96.812,97.761,99.101,99.437,99.635,99.637,99.668,100.09,100,100.006,100.219,99.903,99.973,100.043,99.182],"EU":[100.249,99.578,98.222,97.052,95.374,94.309,93.792,94.956,96.56,97.686,99.36,99.76,99.903,100.054,100,99.886,100.145,100.039,100.08,100.159,99.52]}},{"id":"i_gdp","n":"Real GDP per capita","v":{"NL":[96.986,98.472,98.301,99.433,101.427,101.083,100.635,99.971,99.392,98.484,98.527,98.726,99.425,99.803,100,100.182,100.45,100.543,100.912,101.178,101.814],"CH":[96.648,98.481,99.011,99.083,99.717,100.075,99.969,99.762,99.022,99.031,99.243,99.01,99.655,99.869,100,100.75,100.561,99.918,100.178,100.668,102.375],"UK":[97.062,98.441,99.534,100.127,100.423,100.191,100.146,99.963,99.678,99.285,98.794,99.271,99.642,99.728,100,100.512,100.436,100.566,100.527,101.114,101.595],"US":[93.312,93.915,95.324,94.984,94.975,95.418,95.846,96.451,96.775,97.608,98.229,98.363,98.992,99.557,100,99.926,100.787,101.625,101.602,102.178,102.685],"EU":[95.031,96.689,97.493,97.932,98.466,98.785,98.469,98.313,98.362,98.571,98.499,99.006,99.219,99.66,100,100.4,100.514,100.859,101.068,101.148,101.81]}},{"id":"i_man","n":"Real value added, manufacturing","v":{"NL":[94.958,96.093,97.36,98.052,98.169,97.868,97.623,97.513,96.641,95.374,96.239,96.794,98.679,99.645,100,99.962,100.607,100.306,100.69,99.856,100.888],"CH":[94.523,97.132,99.027,99.07,99.28,99.163,98.674,98.925,97.16,97.554,97.695,97.709,98.935,98.534,100,101.254,100.737,99.154,99.504,100.542,103.172],"UK":[100.711,100.01,99.406,98.724,98.743,98.099,98.376,98.71,99.54,100.126,100,100.706,100.483,100.703,100,100.137,100.452,99.782,100.267,100.688,100.959],"US":[97.875,97.741,99.478,98.176,97.443,97.255,97.257,95.966,96.702,98.151,99.283,98.591,99.801,100.264,100,99.309,100.788,101.234,100.615,101.342,101.84],"EU":[97.657,98.179,98.307,99.297,99.579,100.958,100.907,99.715,99.359,99.728,99.224,99.221,99.524,100.241,100,101.14,99.992,100.885,100.215,99.965,101.113]}},{"id":"i_srv","n":"Real value added, services","v":{"NL":[92.633,94.839,94.593,96.098,98.79,99.045,99.089,98.443,98.454,98.331,98.6,99.275,99.319,99.629,100,100.588,100.832,101.242,101.663,102.179,103.051],"CH":[92.801,94.059,94.215,94.366,95.282,96.164,96.616,97.096,97.64,97.907,98.572,98.72,99.412,99.95,100,100.681,100.904,101.277,101.751,102.053,103.216],"UK":[92.632,94.794,96.307,96.934,97.312,97.473,97.841,98.293,98.354,98.161,98.06,98.809,99.453,99.634,100,100.433,100.464,100.826,100.812,101.523,102.109],"US":[90.294,91.221,92.77,92.883,93.45,94.216,94.691,95.589,95.81,96.538,97.235,97.772,98.485,99.293,100,100.261,100.943,101.94,102.11,102.741,103.282],"EU":[91.442,93.703,94.655,95.711,96.831,97.318,97.43,97.698,97.803,98.211,98.464,99.053,99.32,99.584,100,100.262,100.705,100.99,101.453,101.59,102.145]}},{"id":"i_bud","n":"Government budget balance","v":{"NL":[98.039,99.481,100.519,100.461,100.808,99.596,100.75,99.827,99.942,99.712,101.269,100,100,100,100,99.192,99.308,99.539,99.885,99.019,98.904],"CH":[99.128,99.579,99.971,99.44,100.41,100.687,100.62,99.63,100.14,100.247,100.298,100,100,100,100,99.827,100.115,99.942,99.942,99.885,100.577],"UK":[98.214,99.723,101.844,100.865,100.838,101.211,100.505,99.267,99.512,100.161,100.606,100,100,100,100,100.284,99.77,100.357,100.879,101.699,100.186],"US":[97.709,99.391,100.872,103.201,102.641,102.399,101.66,100.204,99.786,100.032,100.21,100,100,100,100,100.054,100.231,100.639,100.715,99.321,100.514],"EU":[98.385,99.712,100.173,100.461,100.577,99.654,99.365,99.942,99.942,99.769,99.769,100,100,100,100,100.058,100.115,99.827,99.942,99.942,99.769]}},{"id":"i_wage","n":"Real wage per employee","v":{"NL":[100.843,100.254,98.319,96.487,94.74,93.783,93.182,95.115,95.717,96.743,97.62,98.479,99.011,99.31,100,100.22,100.211,100.996,101.686,101.68,101.005],"CH":[96.926,99.418,98.629,99.224,98.618,98.305,98.553,97.708,97.969,98.467,98.29,99.23,99.273,99.586,100,99.715,99.769,100.132,100.117,100.188,100.182],"UK":[100.827,99.753,98.505,99.499,98.163,97.726,97.299,97.253,97.405,97.187,96.986,98.049,98.562,98.661,100,100.149,99.526,100.533,100.688,102.131,102.172],"US":[102.388,101.94,100.881,98.5,96.78,97.129,96.613,96.333,96.632,96.939,97.46,98.49,99.132,99.648,100,99.187,99.589,100.1,100.139,100.287,99.967],"EU":[101.142,101.817,101.08,99.616,97.616,96.812,95.727,96.43,96.754,97.001,98.135,98.84,99.061,99.377,100,100.402,101.059,101.069,101.618,101.999,101.6]}},{"id":"i_lab","n":"Labour market (employment and unemployment)","v":{"NL":[94.065,96.766,97.639,98.983,99.635,99.608,100.115,100.432,100.535,100.802,100.689,100.228,100.2,100.21,100,99.636,99.811,99.784,99.428,99.182,99.025],"CH":[96.688,98.424,99.755,99.858,100.413,101.093,100.663,101.871,101.976,101.374,101.532,101.053,101.102,99.97,100,99.546,99.056,98.38,97.649,97.593,97.537],"UK":[98.89,100.111,100.554,101.502,101.356,101.332,101.226,101.364,100.651,100.342,100.846,99.21,99.437,100.237,100,99.847,99.855,98.921,98.254,98.62,99.028],"US":[90.934,94.179,97.645,99.117,100.014,100.51,100.673,101.283,101.522,101.39,101.295,101.023,100.506,99.986,100,100.175,99.926,99.294,99.177,99.564,99.629],"EU":[91.437,93.855,95.389,96.802,97.334,97.555,97.85,98.412,98.939,98.857,98.904,99.1,99.523,99.813,100,99.872,99.883,99.979,100.198,100.291,100.049]}}]};
+
+{
+const S=D.series, Q=D.q, svg=document.getElementById('svg'), fig=document.getElementById('fig'), tip=document.getElementById('tip');
+const sel=document.getElementById('ind');
+let cur=0, from=0, hidden=new Set(), hoverI=null;
+const T0=Q.indexOf('2024-Q4');
+const sel2=document.getElementById('ind2');
+sel.innerHTML=D.ind.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('');sel2.innerHTML=sel.innerHTML;
+const keys=document.getElementById('keys');
+S.forEach(s=>{const b=document.createElement('button');b.className='key';b.setAttribute('aria-pressed','true');b.id='k-'+s.k;const i=document.createElement('i');i.style.background=`var(--${s.k})`;b.append(i,document.createTextNode(s.n));b.onclick=()=>{hidden.has(s.k)?hidden.delete(s.k):hidden.add(s.k);b.setAttribute('aria-pressed',!hidden.has(s.k));draw();};keys.append(b);});
+const fmt=v=>v==null?'–':v.toFixed(1);
+const sg=v=>v==null?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+const ql=(q,short)=>short?`Q${q.slice(-1)} ’${q.slice(2,4)}`:q;
+function mono(p){const n=p.length;if(n<2)return n?`M${p[0][0]},${p[0][1]}`:'';
+  const dx=[],m=[],t=new Array(n);for(let i=0;i<n-1;i++){dx.push(p[i+1][0]-p[i][0]);m.push((p[i+1][1]-p[i][1])/dx[i]);}
+  t[0]=m[0];t[n-1]=m[n-2];for(let i=1;i<n-1;i++)t[i]=m[i-1]*m[i]<=0?0:(m[i-1]+m[i])/2;
+  for(let i=0;i<n-1;i++){if(m[i]===0){t[i]=t[i+1]=0;continue;}const a=t[i]/m[i],b=t[i+1]/m[i],q=a*a+b*b;if(q>9){const k=3/Math.sqrt(q);t[i]=k*a*m[i];t[i+1]=k*b*m[i];}}
+  let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;for(let i=0;i<n-1;i++){const h3=dx[i]/3;d+=`C${(p[i][0]+h3).toFixed(1)},${(p[i][1]+t[i]*h3).toFixed(1)} ${(p[i+1][0]-h3).toFixed(1)},${(p[i+1][1]-t[i+1]*h3).toFixed(1)} ${p[i+1][0].toFixed(1)},${p[i+1][1].toFixed(1)}`;}return d;}
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,narrow=W<520;
+  const I=D.ind[cur], idx=Q.map((_,i)=>i).filter(i=>i>=from), vis=S.filter(s=>!hidden.has(s.k));
+  let vals=[100];vis.forEach(s=>idx.forEach(i=>{const v=I.v[s.k][i];if(v!=null)vals.push(v)}));
+  let lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;
+  const step=[0.5,1,2,2.5,5,10,20].find(st=>(hi-lo)/st<=(narrow?5:7));lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const m={l:40,r:narrow?34:132,t:14,b:30};
+  const x=i=>m.l+(i-from)/(Q.length-1-from)*(W-m.l-m.r), y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  let h='';
+  const xs=x(Math.max(T0,from));h+=`<rect x="${xs}" y="${m.t}" width="${x(Q.length-1)-xs}" height="${H-m.t-m.b}" fill="var(--field)"/>`;
+  if(from<T0)h+=narrow?`<text x="${x(Q.length-1)-4}" y="${m.t+16}" text-anchor="end" style="fill:var(--teal);font-weight:600">After 2024-Q4</text>`:`<text x="${xs+8}" y="${m.t+16}" style="fill:var(--teal);font-weight:600">After inauguration</text>`;
+  for(let v=lo;v<=hi+1e-9;v+=step){const yy=y(v);h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${m.l-8}" y="${yy+4}" text-anchor="end">${(Math.round(v*10)/10).toString()}</text>`;}
+  h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(100)}" y2="${y(100)}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 3"/>`;
+  idx.forEach(i=>{const q=Q[i],show=from>0?(narrow?i%2===T0%2:true):q.endsWith('Q1');if(show)h+=`<text x="${x(i)}" y="${H-m.b+20}" text-anchor="middle">${from>0?ql(q,true):q.slice(0,4)}</text>`;});
+  const ends=[];
+  vis.forEach(s=>{const segs=[];let cs=[];idx.forEach(i=>{const v=I.v[s.k][i];if(v==null){if(cs.length)segs.push(cs);cs=[];}else cs.push([x(i),y(v)]);});if(cs.length)segs.push(cs);
+    segs.forEach(p=>{h+=`<path d="${mono(p)}" fill="none" stroke="var(--${s.k})" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;});
+    const li=Q.length-1,v=I.v[s.k][li];if(v!=null){h+=`<circle cx="${x(li)}" cy="${y(v)}" r="4" fill="var(--${s.k})" stroke="var(--bg)" stroke-width="2"/>`;ends.push({s,v,yy:y(v)});}});
+  ends.sort((a,b)=>a.yy-b.yy);for(let k=1;k<ends.length;k++)if(ends[k].yy-ends[k-1].yy<16)ends[k].yy=ends[k-1].yy+16;
+  const ov=ends.length?ends[ends.length-1].yy-(H-m.b):0;if(ov>0)ends.forEach(e=>e.yy-=ov);
+  ends.forEach(e=>{h+=`<text x="${W-m.r+10}" y="${e.yy+4}" style="fill:var(--ink);font-weight:600">${narrow?e.s.k:e.s.k+' '+fmt(e.v)}</text>`;});
+  if(hoverI!=null&&hoverI>=from){h+=`<line x1="${x(hoverI)}" x2="${x(hoverI)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink2)" stroke-width="1"/>`;vis.forEach(s=>{const v=I.v[s.k][hoverI];if(v!=null)h+=`<circle cx="${x(hoverI)}" cy="${y(v)}" r="4.5" fill="var(--${s.k})" stroke="var(--bg)" stroke-width="2"/>`;});}
+  svg.innerHTML=h;
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),px=e.clientX-r.left;let i=Math.round(from+(px-m.l)/(W-m.l-m.r)*(Q.length-1-from));i=Math.max(from,Math.min(Q.length-1,i));if(i!==hoverI){hoverI=i;draw();}showTip(i,x(i),W);};
+  svg.onpointerleave=()=>{hoverI=null;tip.style.display='none';draw();};
+}
+function showTip(i,px,W){
+  const I=D.ind[cur];tip.textContent='';const b=document.createElement('b');b.textContent=Q[i];tip.append(b);
+  S.filter(s=>!hidden.has(s.k)).map(s=>({s,v:I.v[s.k][i]})).sort((a,c)=>(c.v??-1e9)-(a.v??-1e9)).forEach(({s,v})=>{const r=document.createElement('div'),sp=document.createElement('span'),k=document.createElement('i'),st=document.createElement('strong');k.style.background=`var(--${s.k})`;sp.append(k,document.createTextNode(s.n));st.textContent=fmt(v);r.append(sp,st);tip.append(r);});
+  tip.style.display='block';const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-tw,px+(px>W/2?-tw-14:14)))+'px';tip.style.top='12px';
+}
+function figs(){
+  const I=D.ind[cur],L=Q.length-1,i0=Q.indexOf('2024-Q4');
+  const rows=S.map(s=>{const v=I.v[s.k];return {s,b:(v[i0]-v[0])/i0,a:(v[L]-v[i0])/(L-i0)}}).sort((x,y)=>y.a-x.a);
+  const all=rows.flatMap(r=>[r.b,r.a]).concat(0),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.06||.01;
+  const X=v=>((v-lo+pad)/(hi-lo+2*pad)*100).toFixed(2);
+  const f2=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+  document.getElementById('psub').textContent='Index points per quarter. The indicator is shared with the Chart tab.';
+  document.getElementById('dbk').innerHTML='<span style="color:var(--mute)">○ before</span>&nbsp;&nbsp;● after';
+  document.getElementById('pb').innerHTML=rows.map(r=>`<tr><td><i style="background:var(--${r.s.k})"></i>${r.s.n}</td><td>${f2(r.b)}</td><td><b>${f2(r.a)}</b></td>`+
+   `<td class="db"><svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><line x1="${X(0)}" x2="${X(0)}" y1="2" y2="18" stroke="var(--mute)" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/><line x1="${X(r.b)}" x2="${X(r.a)}" y1="10" y2="10" stroke="var(--${r.s.k})" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`+
+   `<div style="position:relative;height:0"><span style="position:absolute;left:calc(${X(r.b)}% - 5px);top:-15px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--${r.s.k});background:var(--bg,#fff)"></span><span style="position:absolute;left:calc(${X(r.a)}% - 5px);top:-15px;width:10px;height:10px;border-radius:50%;background:var(--${r.s.k})"></span></div></td>`+
+   `<td>${f2(r.a-r.b)}</td></tr>`).join('');
+  const tv=document.getElementById('tv');tv.textContent='';const th=document.createElement('tr');['Quarter',...S.map(s=>s.k)].forEach(t=>{const c=document.createElement('th');c.textContent=t;th.append(c)});tv.append(th);
+  Q.forEach((q,i)=>{const tr=document.createElement('tr');const c=document.createElement('td');c.textContent=q;tr.append(c);S.forEach(s=>{const d=document.createElement('td');d.textContent=fmt(I.v[s.k][i]);tr.append(d)});tv.append(tr);});
+}
+const setInd=v=>{cur=+v;sel.value=v;sel2.value=v;figs();draw();};sel.onchange=()=>setInd(sel.value);sel2.onchange=()=>setInd(sel2.value);
+const pa=document.getElementById('p-all'),pt=document.getElementById('p-trump');
+pa.onclick=()=>{from=0;pa.setAttribute('aria-pressed','true');pt.setAttribute('aria-pressed','false');draw();};
+pt.onclick=()=>{from=T0;pt.setAttribute('aria-pressed','true');pa.setAttribute('aria-pressed','false');draw();};
+const TB=['chart','pace','notes'];
+const tab=k=>{TB.forEach(t=>{document.getElementById('t-'+t).setAttribute('aria-selected',t===k);document.getElementById('p-'+t).hidden=t!==k;});if(k==='chart')draw();};
+TB.forEach(t=>document.getElementById('t-'+t).onclick=()=>tab(t));
+figs();draw();new ResizeObserver(()=>draw()).observe(fig);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+}
+
+</script>
+</body>
+</html>
